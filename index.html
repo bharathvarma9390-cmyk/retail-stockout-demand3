@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23781226' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>" />
+    <title>Retail Demand Forecaster &amp; Stockout Risk Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body class="executive-theme">
+    <!-- Executive stakeholder header -->
+    <header class="app-header stakeholder-bar">
+      <div class="brand-section brand">
+        <div class="brand-icon" id="brand-icon"></div>
+        <div class="brand-titles brand-title">
+          <h1>Retail Demand &amp; Stockout Risk Analyzer</h1>
+          <p>Executive portal for weekly demand forecasting &amp; inventory coverage</p>
+        </div>
+      </div>
+      <div class="header-badges system-status-pills">
+        <div class="header-status-badge model-badge pill" id="model-badge" title="Trained ensemble model active" hidden></div>
+        <div class="header-status-badge pill live" id="status-badge">
+          <span class="status-dot warning"></span>
+          <span>Connecting...</span>
+        </div>
+        <a class="header-nav-btn pill" id="history-nav" href="#/history">
+          <span id="history-nav-icon"></span>
+          <span>Prediction History</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Global error banner -->
+    <div class="error-banner" id="error-banner" hidden>
+      <div class="error-banner-content">
+        <span id="error-icon"></span>
+        <span id="error-text"></span>
+      </div>
+      <button type="button" class="error-dismiss" id="error-dismiss">Dismiss</button>
+    </div>
+
+    <main class="app-container container">
+      <div id="main-view">
+        <!-- Three-step executive workflow -->
+        <nav class="stepper-nav workflow-steps" id="stepper">
+          <div class="step-item step-card active" data-step="1">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Select Product</strong>
+              <span>Pick from the live MySQL catalog</span>
+            </div>
+          </div>
+          <div class="step-item step-card" data-step="2">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>Configure &amp; Run</strong>
+              <span>Calculates the 26-feature ML forecast</span>
+            </div>
+          </div>
+          <div class="step-item step-card" data-step="3">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>View Decision &amp; Risk</strong>
+              <span>Expected demand, buffer &amp; action</span>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Step 1: always-visible product search panel -->
+        <section class="panel-card card search-panel">
+          <div class="card-header">
+            <div>
+              <h2 class="panel-title">📦 1. Choose Product to Analyze</h2>
+              <span class="card-subtitle">Search the live product catalog by StockCode or product name to forecast next week's inventory requirements.</span>
+            </div>
+            <span class="pill card-pill">Instant Database Lookup</span>
+          </div>
+          <div class="search-wrapper" id="product-selector">
+            <div class="search-input-wrap">
+              <span class="search-icon-pos" id="search-icon"></span>
+              <input
+                type="text"
+                class="search-input"
+                id="product-search"
+                placeholder="Search by StockCode (e.g. 22085, 85123A) or Product Name..."
+                autocomplete="off"
+              >
+              <button type="button" class="search-clear" id="product-clear" hidden aria-label="Clear search"></button>
+            </div>
+            <div class="search-results-dropdown" id="search-dropdown" hidden></div>
+          </div>
+        </section>
+
+        <!-- Dynamic sections rendered by app.js -->
+        <div id="empty-state"></div>
+        <div id="product-hero"></div>
+        <div id="forecast-form"></div>
+        <div id="results"></div>
+      </div>
+
+      <!-- Dedicated graph layout (rendered from the current prediction in memory). -->
+      <div id="graph-view" hidden></div>
+
+      <!-- Dedicated prediction-history layout (data fetched from MySQL via FastAPI). -->
+      <div id="history-view" hidden></div>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
