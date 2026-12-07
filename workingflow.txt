@@ -1,0 +1,23 @@
+  Browser (Frontend)
+  HTML/CSS/JS in frontend/
+        |
+        |  fetch() HTTP request (JSON)
+        |  e.g. GET /api/products, POST /api/predict
+        v
+FastAPI (Backend)
+  backend/main.py  -> routes
+  backend/forecaster.py -> prediction logic
+  backend/database.py -> DB connection (reads .env)
+        |
+        |  SQLAlchemy + PyMySQL (SQL queries)
+        v
+MySQL Database
+  retail_demand_db
+  tables: products, weekly_demand, prediction_history
+        |
+        |  rows/results
+        v
+Backend sends JSON response
+        |
+        v
+Frontend JS shows result on the page
